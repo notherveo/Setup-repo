@@ -58,7 +58,13 @@ the build. For daily running, use the VM pattern below so activation sticks.
 If the sandbox fails to boot: open `hxmcord-sandbox\run.wsb`, set
 `<vGPU>Disable</vGPU>`, save, and double-click the file.
 
-## 3. daily: a persistent VM (any edition; macOS/Linux hosts too)
+## 3. daily: a persistent Windows VM (full isolation, activate once)
+
+`hxmcord.exe` is a native Windows build — it does **not** run on macOS or Linux
+directly. On those hosts you run it inside a Windows VM (UTM or Parallels on
+Apple silicon, VirtualBox/VMware on Intel and Linux) — same steps as below,
+just one layer out. No appetite for a local VM? Section 4 is the rented-Windows
+route.
 
 This is the pattern for actually running the tool day to day: full isolation,
 and the licence stays valid because the VM is the same machine every time.
@@ -84,7 +90,26 @@ boundary; your host never sees the exe.
 USB tethering (`adb`) mode needs real USB passthrough — enable it on the VM
 (VirtualBox: Devices → USB). Windows Sandbox cannot do this.
 
-## 4. no Pro edition, no VM: Sandboxie-Plus
+## 4. no local VM: a Windows RDP server (easiest from macOS/Linux)
+
+Rent a Windows VPS with RDP — any provider, a 4 GB class box is plenty — log
+in with Remote Desktop, and run the gen there. Nothing Windows-shaped touches
+your own machine at all.
+
+1. pick a **dedicated** Windows VPS — not a shared RDP, not a box anyone else
+   logs into; the licence binds to it
+2. log in over RDP, put `hxmcord.exe` in `C:\hxmcord`
+3. verify the hash on the server (`Verify-Hxmcord.ps1`), then
+   `hxmcord.exe --activate <key>` — the key now belongs to that server
+4. run it there; copy `output\` back over the RDP clipboard
+
+Caveats, straight:
+
+- the key binds to the server's hardware — move servers and you need a reset
+- on a shared RDP box your key lives on someone else's machine — don't
+- pick a host that's fine with this kind of workload before you fill it
+
+## 5. no Pro edition, no VM: Sandboxie-Plus
 
 Free and open source: https://sandboxie-plus.com
 
@@ -97,7 +122,7 @@ This is a process sandbox, not a virtual machine — lighter to set up, weaker
 wall than virtualization (it isolates files and registry, not the kernel).
 For a hard boundary use the VM in section 3.
 
-## 5. what actually leaves the machine
+## 6. what actually leaves the machine
 
 Inside whatever box you pick, the exe talks to:
 
@@ -110,7 +135,7 @@ Inside whatever box you pick, the exe talks to:
 That's the whole list. There is no telemetry endpoint, no second update
 source, and the updater only installs artifacts signed by the licence key.
 
-## 6. the fine print
+## 7. the fine print
 
 - activation binds your key to machine GUID + volume serial + MAC — run the
   VM on a fixed MAC so it stays one machine
