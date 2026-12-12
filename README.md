@@ -2,6 +2,18 @@
 
 Current build: **1.1.3** — `hxmcord.exe`, Windows 64-bit.
 
+> [!WARNING]
+> **⚠️ Don't trust it blind — verify it. This exe included.**
+>
+> Three ways to run hxmcord **without touching your PC** — full steps in **[SAFE-RUN.md](SAFE-RUN.md)**:
+>
+> 1. **One-shot — Windows Sandbox** (Pro/Enterprise/Education): `Try-Hxmcord.ps1` — hash-checked, nothing installs, everything dies with the window.
+> 2. **Daily — a persistent VM** (any edition, macOS/Linux hosts too): activate once inside, snapshot, roll back when done.
+> 3. **Home edition — Sandboxie-Plus**: right-click → Run sandboxed; delete the box to wipe it.
+>
+> Verify any copy before it runs: **`Verify-Hxmcord.ps1`** checks it against [SHA256SUMS.txt](SHA256SUMS.txt), or paste the sha256 into [VirusTotal](https://www.virustotal.com/gui/home/search).
+
+
 ## download
 
 Grab `hxmcord.exe` from the [latest release](../../releases/latest).
@@ -24,12 +36,6 @@ Want a scan report for the exact file without uploading anything? Paste the
 sha256 into [VirusTotal](https://www.virustotal.com/gui/home/search) — it
 looks the file up by hash.
 
-> [!TIP]
-> **No exe deserves blind trust — this one included.** If you'd rather not run
-> it on your daily desktop, [SAFE-RUN.md](SAFE-RUN.md) has three ways to keep
-> your PC out of it: a one-shot Windows Sandbox session (`Try-Hxmcord.ps1` —
-> nothing installs, everything dies with the window), a persistent VM for
-> day-to-day running, or Sandboxie-Plus if you're on Home edition.
 
 Every release also gets a GitHub build attestation. For the truly paranoid:
 
