@@ -1,6 +1,6 @@
 # hxmcord
 
-Current build: **1.1.1** — `hxmcord.exe`, Windows 64-bit.
+Current build: **1.1.3** — `hxmcord.exe`, Windows 64-bit.
 
 ## download
 
@@ -48,6 +48,7 @@ input/accounts.txt    optional
 output/               your results
 logs/                 run logs
 data/                 do not touch
+nopecha/              solver extension — created automatically
 ```
 
 Nothing lives inside the exe. Edit the config, close it, run it again — changes
