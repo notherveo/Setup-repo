@@ -1,0 +1,47 @@
+name: attest-release
+
+# Runs when a release is published. Downloads the published asset, records an
+# official GitHub build attestation for its hash, and cross-checks the hash
+# against the committed SHA256SUMS.txt.
+#
+# Verify later with:
+#   gh attestation verify hxmcord.exe --repo notherveo/hxmcord
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: download the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p assets
+          gh release download "${{ github.event.release.tag_name }}" \
+            --repo "${{ github.repository }}" --dir assets
+          ls -l assets
+
+      - name: attest provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: assets/hxmcord.exe
+
+      - name: check against SHA256SUMS.txt
+        run: |
+          actual=$(sha256sum assets/hxmcord.exe | cut -d' ' -f1)
+          echo "asset sha256: $actual"
+          if grep -qi "$actual" SHA256SUMS.txt; then
+            echo "SHA256SUMS.txt matches."
+          else
+            echo "::warning::SHA256SUMS.txt does not list this hash - update it (release checklist step 5)."
+          fi
