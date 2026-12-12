@@ -2,16 +2,16 @@
 
 Current build: **1.1.3** — `hxmcord.exe`, Windows 64-bit.
 
-> [!WARNING]
-> **⚠️ Don't trust it blind — verify it. This exe included.**
+> [!TIP]
+> **🛡️ Prefer your PC untouched? You've got options — and you can verify the build yourself.**
 >
-> Three ways to run hxmcord **without touching your PC** — full steps in **[SAFE-RUN.md](SAFE-RUN.md)**:
+> Full steps for all three in **[SAFE-RUN.md](SAFE-RUN.md)**:
 >
-> 1. **One-shot — Windows Sandbox** (Pro/Enterprise/Education): `Try-Hxmcord.ps1` — hash-checked, nothing installs, everything dies with the window.
+> 1. **One-shot — Windows Sandbox** (Pro/Enterprise/Education): `Try-Hxmcord.ps1` — hash-checked, nothing installs, everything disappears with the window.
 > 2. **Daily — a persistent VM** (any edition, macOS/Linux hosts too): activate once inside, snapshot, roll back when done.
 > 3. **Home edition — Sandboxie-Plus**: right-click → Run sandboxed; delete the box to wipe it.
 >
-> Verify any copy before it runs: **`Verify-Hxmcord.ps1`** checks it against [SHA256SUMS.txt](SHA256SUMS.txt), or paste the sha256 into [VirusTotal](https://www.virustotal.com/gui/home/search).
+> Every release is checkable before it runs: **`Verify-Hxmcord.ps1`** matches it against [SHA256SUMS.txt](SHA256SUMS.txt), or look the sha256 up on [VirusTotal](https://www.virustotal.com/gui/home/search).
 
 
 ## download
@@ -37,7 +37,7 @@ sha256 into [VirusTotal](https://www.virustotal.com/gui/home/search) — it
 looks the file up by hash.
 
 
-Every release also gets a GitHub build attestation. For the truly paranoid:
+Every release also gets a GitHub build attestation. Verify it end-to-end:
 
 ```
 gh attestation verify hxmcord.exe --repo notherveo/hxmcord
