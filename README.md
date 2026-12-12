@@ -12,6 +12,30 @@ Verify it if you like — the sha256 is on the release page:
 certutil -hashfile hxmcord.exe SHA256
 ```
 
+Or run the verifier — it checks the file against every hash in
+[`SHA256SUMS.txt`](SHA256SUMS.txt), the repo's record of every build ever
+published:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Verify-Hxmcord.ps1 -Path .\hxmcord.exe
+```
+
+Want a scan report for the exact file without uploading anything? Paste the
+sha256 into [VirusTotal](https://www.virustotal.com/gui/home/search) — it
+looks the file up by hash.
+
+No exe deserves blind trust — this one included. If you'd rather not run it on
+your daily desktop, [SAFE-RUN.md](SAFE-RUN.md) has three ways to keep your PC
+out of it: a one-shot Windows Sandbox session (`Try-Hxmcord.ps1` — nothing
+installs, everything dies with the window), a persistent VM for day-to-day
+running, or Sandboxie-Plus if you're on Home edition.
+
+Every release also gets a GitHub build attestation. For the truly paranoid:
+
+```
+gh attestation verify hxmcord.exe --repo notherveo/hxmcord
+```
+
 ## setup
 
 1. Put `hxmcord.exe` in **its own folder — `C:\hxmcord` is ideal.**
@@ -100,4 +124,6 @@ hardware. Ask for a HWID reset.
 
 **Antivirus flags the exe** — some engines flag anything unsigned and packed.
 It's a false positive, but check the sha256 against the release page before you
-trust a copy from anywhere that isn't this repo.
+trust a copy from anywhere that isn't this repo. If you want to watch it run somewhere disposable
+first, `Try-Hxmcord.ps1` boots the tool in Windows Sandbox — steps in
+SAFE-RUN.md.
