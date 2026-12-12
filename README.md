@@ -1,6 +1,6 @@
 # hxmcord
 
-Current build: **1.1.0** — `hxmcord.exe`, Windows 64-bit.
+Current build: **1.1.1** — `hxmcord.exe`, Windows 64-bit.
 
 ## download
 
