@@ -8,7 +8,7 @@ Current build: **1.1.3** — `hxmcord.exe`, Windows 64-bit.
 > Three ways to run the gen in isolation, full steps in **[SAFE-RUN.md](SAFE-RUN.md)**:
 >
 > 1. **One-shot — Windows Sandbox** (Pro/Enterprise/Education): `Try-Hxmcord.ps1` — hash-checked, nothing installs, everything disappears with the window.
-> 2. **Daily — a persistent VM** (any edition, macOS/Linux hosts too): activate once inside, snapshot, roll back when done.
+> 2. **Daily — a persistent Windows VM**: activate once inside, snapshot, roll back when done on any Windows edition. On macOS/Linux the exe is Windows-native — run it in a Windows VM, or a rented Windows RDP server (SAFE-RUN.md §3-4).
 > 3. **Home edition — Sandboxie-Plus**: right-click → Run sandboxed; delete the box to wipe it.
 >
 > And check any copy before it runs: **`Verify-Hxmcord.ps1`** matches it against [SHA256SUMS.txt](SHA256SUMS.txt), or look the sha256 up on [VirusTotal](https://www.virustotal.com/gui/home/search).
