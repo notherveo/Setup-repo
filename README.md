@@ -1,6 +1,6 @@
 # hxmcord
 
-Current build: **1.2.3** — `hxmcord.exe`, Windows 64-bit.
+Current build: **1.4.0** — `hxmcord.exe`, Windows 64-bit.
 
 > [!TIP]
 > **🛡️ No exe should be run blind — so don't run ours blind either. Here's a proper guide to try it without risking your setup.**
